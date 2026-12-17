@@ -1,0 +1,11 @@
+@page "/Stock/Warehouses"
+@model ERP.Web.Pages.Stock.WarehousesModel
+@{
+    ViewData["Title"] = "المخازن والفروع";
+}
+<div class="stock-page-heading"><div><p class="stock-eyebrow">المخازن / الدليل</p><h1>المخازن والفروع</h1><p>من جدول B_STORS · الشركة والفرع والمخزن والحساب.</p></div><span class="stock-count">@Model.Warehouses.Count سجلًا</span></div>
+<section class="stock-panel"><form method="get" class="stock-filter"><input type="search" name="q" value="@Model.Query" placeholder="ابحث باسم المخزن أو رقمه" /><button type="submit">بحث</button></form>
+<div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>الشركة</th><th>الفرع</th><th>رقم المخزن</th><th>اسم المخزن</th><th>حساب الربط</th><th>أمين المخزن</th></tr></thead><tbody>
+@if (Model.Warehouses.Count == 0){<tr><td colspan="6" class="stock-empty">لا توجد مخازن مطابقة.</td></tr>}
+@foreach (var row in Model.Warehouses){<tr><td>@row.CompanyNo</td><td>@row.BranchNo</td><td>@row.StoreNo</td><td><strong>@row.StoreName</strong></td><td>@row.MainAccount</td><td>@(row.KeeperName ?? "—")</td></tr>}
+</tbody></table></div><p class="stock-table-foot">يعرض النظام حتى 200 سجل. القائمة للقراءة فقط.</p></section>

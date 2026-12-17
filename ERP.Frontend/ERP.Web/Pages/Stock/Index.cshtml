@@ -1,0 +1,18 @@
+@page "/Stock"
+@model ERP.Web.Pages.Stock.IndexModel
+@{
+    ViewData["Title"] = "المخازن";
+}
+<div class="stock-readonly-banner"><span></span><strong>بيانات المخازن مباشرة من Oracle</strong><small>استعراض فقط · من دون إنشاء أو تعديل مستندات</small></div>
+<section class="stock-heading"><div><p class="stock-eyebrow">ERP / المخازن</p><h1>إدارة المخازن</h1><p>الأصناف والأرصدة والحركات الفعلية على قاعدة Oracle.</p></div><span class="stock-heading-count">@Model.Warehouses.Count مخزنًا ظاهرًا</span></section>
+<section class="stock-card-grid">
+    <a class="stock-card" asp-page="/Stock/Warehouses"><span class="stock-card-icon">▤</span><strong>المخازن والفروع</strong><small>المخازن وأمناء المخازن وحسابات الربط</small><span class="stock-card-arrow">←</span></a>
+    <a class="stock-card" asp-page="/Stock/Items"><span class="stock-card-icon">▦</span><strong>الأصناف والمجموعات</strong><small>دليل الأصناف والوحدات والمجموعات</small><span class="stock-card-arrow">←</span></a>
+    <a class="stock-card" asp-page="/Stock/Balances"><span class="stock-card-icon">◫</span><strong>الأرصدة</strong><small>رصيد أول المدة والرصيد الحالي والقيمة</small><span class="stock-card-arrow">←</span></a>
+    <a class="stock-card" asp-page="/Stock/Locations"><span class="stock-card-icon">⌖</span><strong>المواقع التخزينية</strong><small>المبنى والصف والرف والخانة</small><span class="stock-card-arrow">←</span></a>
+    <a class="stock-card" asp-page="/Stock/Movements"><span class="stock-card-icon">↔</span><strong>الحركات والمرتجعات</strong><small>إضافة وصرف وتحويل ومرتجع</small><span class="stock-card-arrow">←</span></a>
+    <a class="stock-card" asp-page="/Stock/References"><span class="stock-card-icon">⚙</span><strong>الدليل والإعدادات</strong><small>الوحدات وأنواع الحركة ومراكز التكلفة</small><span class="stock-card-arrow">←</span></a>
+    <a class="stock-card" asp-page="/Stock/Reports"><span class="stock-card-icon">▧</span><strong>تقارير المخزون</strong><small>طباعة الأرصدة وكارت حركة الصنف</small><span class="stock-card-arrow">←</span></a>
+</section>
+<section class="stock-panel"><div class="stock-panel-head"><div><h2>تصنيفات الحركة في النظام القديم</h2><p>تُعرض حسب دليل C_MOVES كما هو في Oracle.</p></div></div><div class="stock-type-chips">@foreach (var type in Model.MovementTypes.GroupBy(x => x.Type).OrderBy(x => x.Key)){<span>نوع @type.Key <b>@type.Count() رمزًا</b></span>}</div></section>
+<p class="stock-note">قبل تفعيل الترحيل أو التعديل، ستُراجع قواعد كل رمز حركة ومطابقة الرصيد مع نماذج Oracle القديمة.</p>

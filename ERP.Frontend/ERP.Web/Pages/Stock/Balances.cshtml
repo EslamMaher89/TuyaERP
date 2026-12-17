@@ -1,0 +1,11 @@
+@page "/Stock/Balances"
+@model ERP.Web.Pages.Stock.BalancesModel
+@{
+    ViewData["Title"] = "أرصدة المخزون";
+}
+<div class="stock-page-heading"><div><p class="stock-eyebrow">المخازن / الأرصدة</p><h1>الأرصدة الافتتاحية والحالية</h1><p>من B_FRST_BALS · الرصيد حسب الشركة والفرع والمخزن والصنف.</p></div><span class="stock-count">@Model.Balances.Count سجلًا</span></div>
+<section class="stock-panel"><form method="get" class="stock-filter"><input type="number" name="storeNo" value="@Model.StoreNo" placeholder="رقم المخزن" /><input type="search" name="q" value="@Model.Query" placeholder="اسم الصنف أو رقمه أو المخزن" /><button type="submit">تصفية</button><a asp-page="/Stock/Balances">مسح</a></form>
+<div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>الفرع / المخزن</th><th>الصنف</th><th>المجموعة</th><th>الوحدة</th><th>رصيد أول المدة</th><th>الرصيد الحالي</th><th>القيمة الحالية</th><th>متوسط السعر</th></tr></thead><tbody>
+@if (Model.Balances.Count == 0){<tr><td colspan="8" class="stock-empty">لا توجد أرصدة مطابقة.</td></tr>}
+@foreach (var row in Model.Balances){<tr><td>@row.BranchNo / @row.StoreNo <small>@row.StoreName</small></td><td><strong>@(row.ItemName ?? "صنف "+row.ItemNo)</strong><small>رقم @row.ItemNo · تمييز @row.Flag</small></td><td>@row.MainGroup</td><td>@(row.UnitName ?? row.UnitCode ?? "—")</td><td>@(row.OpeningQuantity?.ToString("N2") ?? "—")<small>@(row.OpeningValue?.ToString("N2") ?? "")</small></td><td><strong>@(row.Quantity?.ToString("N2") ?? "—")</strong></td><td>@(row.Value?.ToString("N2") ?? "—")</td><td>@(row.AveragePrice?.ToString("N2") ?? "—")</td></tr>}
+</tbody></table></div><p class="stock-table-foot">حتى 500 سجل في العرض. لا يتم تعديل الأرصدة من هذه الصفحة.</p></section>

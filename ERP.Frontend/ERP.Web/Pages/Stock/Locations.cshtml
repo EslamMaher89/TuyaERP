@@ -1,0 +1,15 @@
+@page "/Stock/Locations"
+@model ERP.Web.Pages.Stock.LocationsModel
+@{
+    ViewData["Title"] = "المواقع التخزينية";
+}
+<div class="stock-page-heading"><div><p class="stock-eyebrow">المخازن / المواقع</p><h1>المواقع والأرصدة التفصيلية</h1><p>تعريف المواقع من STOR_LOC والأرصدة من B_FRST_BALS_LOC.</p></div><span class="stock-count">@Model.Locations.Count موقعًا · @Model.Balances.Count رصيدًا</span></div>
+<section class="stock-panel"><form method="get" class="stock-filter"><input type="number" name="storeNo" value="@Model.StoreNo" placeholder="رقم المخزن" /><input type="search" name="q" value="@Model.Query" placeholder="اسم الموقع أو الصنف أو رقمه" /><button type="submit">تصفية</button></form>
+<h2 class="stock-subheading">الأرصدة حسب الموقع</h2><div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>المخزن</th><th>الموقع</th><th>الصنف</th><th>المجموعة</th><th>الوحدة</th><th>الكمية</th><th>القيمة</th></tr></thead><tbody>
+@if (Model.Balances.Count == 0){<tr><td colspan="7" class="stock-empty">لا توجد أرصدة مواقع مطابقة.</td></tr>}
+@foreach (var row in Model.Balances){<tr><td>@row.StoreNo <small>@row.StoreName</small></td><td><strong>@row.LocationCode</strong><small>@row.LocationName</small></td><td>@(row.ItemName ?? "صنف "+row.ItemNo)</td><td>@row.MainGroup</td><td>@(row.UnitName ?? row.UnitCode ?? "—")</td><td>@(row.Quantity?.ToString("N2") ?? "—")</td><td>@(row.Value?.ToString("N2") ?? "—")</td></tr>}
+</tbody></table></div>
+<h2 class="stock-subheading">تعريف المواقع</h2><div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>المخزن</th><th>كود الموقع</th><th>الموقع</th><th>المبنى</th><th>الصف</th><th>الرف / الخانة</th><th>السعة</th></tr></thead><tbody>
+@if (Model.Locations.Count == 0){<tr><td colspan="7" class="stock-empty">لا توجد مواقع معرفة.</td></tr>}
+@foreach (var row in Model.Locations){<tr><td>@row.StoreNo</td><td>@row.Code</td><td><strong>@(row.Name ?? "—")</strong></td><td>@(row.Building ?? "—")</td><td>@(row.Row ?? "—")</td><td>@(row.Shelf ?? "—") / @(row.Cell ?? "—")</td><td>@(row.Capacity?.ToString("N2") ?? "—")</td></tr>}
+</tbody></table></div><p class="stock-table-foot">صفحات المواقع والأرصدة للقراءة فقط.</p></section>

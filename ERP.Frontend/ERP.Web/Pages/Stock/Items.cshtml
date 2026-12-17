@@ -1,0 +1,11 @@
+@page "/Stock/Items"
+@model ERP.Web.Pages.Stock.ItemsModel
+@{
+    ViewData["Title"] = "الأصناف";
+}
+<div class="stock-page-heading"><div><p class="stock-eyebrow">المخازن / الدليل</p><h1>الأصناف والمجموعات</h1><p>من A_ITEMS وC_ITEM_GS وC_UNIT_CS.</p></div><span class="stock-count">@Model.Items.Count صنفًا · @Model.Groups.Count مجموعة</span></div>
+<section class="stock-panel"><form method="get" class="stock-filter"><input type="search" name="q" value="@Model.Query" placeholder="ابحث باسم الصنف أو رقمه" /><button type="submit">بحث</button></form>
+<div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>رقم الصنف</th><th>الصنف</th><th>المجموعة</th><th>الوحدة</th><th>رصيد الصنف</th><th>قيمة الصنف</th><th>حد الطلب</th><th>الصلاحية</th></tr></thead><tbody>
+@if (Model.Items.Count == 0){<tr><td colspan="8" class="stock-empty">لا توجد أصناف مطابقة.</td></tr>}
+@foreach (var row in Model.Items){<tr><td>@row.ItemNo <small>· @row.Flag</small></td><td><strong>@row.Name</strong></td><td>@row.MainGroup</td><td>@(row.UnitName ?? row.UnitCode ?? "—")</td><td>@(row.CurrentQuantity?.ToString("N2") ?? "—")</td><td>@(row.CurrentValue?.ToString("N2") ?? "—")</td><td>@(row.DemandLevel?.ToString("N2") ?? "—")</td><td>@(row.ExpiresOn?.ToString("yyyy-MM-dd") ?? "—")</td></tr>}
+</tbody></table></div><p class="stock-table-foot">البيانات من A_ITEMS. يعرض النظام حتى 200 سجل، والصفحة للقراءة فقط.</p></section>

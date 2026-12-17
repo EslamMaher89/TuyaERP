@@ -1,0 +1,12 @@
+@page "/Stock/References"
+@model ERP.Web.Pages.Stock.ReferencesModel
+@{
+    ViewData["Title"] = "دليل المخازن";
+}
+<div class="stock-page-heading"><div><p class="stock-eyebrow">المخازن / الإعدادات</p><h1>الوحدات وأنواع الحركة</h1><p>قراءة الأدلة الحالية التي تعتمد عليها نماذج Oracle Forms.</p></div></div>
+<div class="stock-reference-grid">
+<section class="stock-panel"><h2>أنواع الحركة C_MOVES</h2><p class="stock-muted">التكرارات في جدول المصدر مجمعة حسب رمز الحركة.</p><div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>الرمز</th><th>الوصف</th><th>النوع</th></tr></thead><tbody>@foreach (var row in Model.MovementTypes){<tr><td>@row.Code</td><td>@(row.Name ?? "—")</td><td>@row.Type</td></tr>}</tbody></table></div></section>
+<section class="stock-panel"><h2>الوحدات C_UNIT_CS</h2><div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>الكود</th><th>اسم الوحدة</th></tr></thead><tbody>@foreach (var row in Model.Units){<tr><td>@row.Code</td><td>@row.Name</td></tr>}</tbody></table></div></section>
+<section class="stock-panel"><h2>مجموعات الأصناف C_ITEM_GS</h2><div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>الشركة / الفرع</th><th>المجموعة</th><th>المجموعة الأعلى</th><th>الاسم</th></tr></thead><tbody>@foreach (var row in Model.Groups){<tr><td>@row.CompanyNo / @row.BranchNo</td><td>@row.Code</td><td>@row.ParentCode</td><td>@row.Name</td></tr>}</tbody></table></div></section>
+<section class="stock-panel"><h2>مراكز التكلفة G_CENTER</h2><div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>الشركة / الفرع</th><th>المركز</th><th>الاسم</th><th>النوع</th><th>المجموعة / التحليل</th></tr></thead><tbody>@foreach (var row in Model.Centers){<tr><td>@row.CompanyNo / @row.BranchNo</td><td>@row.Number</td><td>@row.Name</td><td>@row.Type</td><td>@row.Mode / @row.Analysis</td></tr>}</tbody></table></div></section>
+</div><p class="stock-note">تعريفات الدليل للقراءة فقط. تغييرات هذه الجداول قد تؤثر في مستندات وحسابات المخزون القديمة.</p>
