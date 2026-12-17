@@ -3,8 +3,8 @@
 @{
     ViewData["Title"] = "المحامون";
 }
-<div class="demo-banner"><span class="demo-dot"></span><strong>بيانات تجريبية</strong><span>الأسماء والتوزيع الوظيفي للتوضيح فقط.</span></div>
-<div class="page-heading"><div><p class="eyebrow">الشؤون القانونية / الفريق</p><h1>المحامون</h1><p>دليل تجريبي لتوزيع ملفات القضايا ومتابعة العبء.</p></div><span class="count-chip">@Model.Lawyers.Count محامٍ</span></div>
+<div class="demo-banner"><span class="demo-dot"></span><strong>بيانات Oracle مباشرة</strong><span>قراءة فقط من جدول LAWER.</span></div>
+<div class="page-heading"><div><p class="eyebrow">الشؤون القانونية / الفريق</p><h1>المحامون</h1><p>دليل المحامين المسجلين بقاعدة البيانات.</p></div><span class="count-chip">@Model.Lawyers.Count محامٍ</span></div>
 <section class="panel filter-panel"><form method="get" class="filter-form"><label class="search-field"><span class="search-icon" aria-hidden="true">⌕</span><span class="visually-hidden">بحث</span><input type="search" name="q" value="@Model.Query" placeholder="ابحث بالاسم أو التخصص أو المدينة" /></label><button class="primary-button compact-button" type="submit">بحث</button></form></section>
 <section class="lawyer-grid">
 @if (Model.Lawyers.Count == 0)

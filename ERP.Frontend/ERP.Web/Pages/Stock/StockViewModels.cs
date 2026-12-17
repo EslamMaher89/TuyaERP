@@ -1,0 +1,12 @@
+namespace ERP.Web.Pages.Stock;
+
+public sealed record StockWarehouseVm(decimal CompanyNo, decimal BranchNo, string MainAccount, decimal StoreNo, string StoreName, string? KeeperName);
+public sealed record StockItemVm(decimal CompanyNo, decimal BranchNo, string MainGroup, decimal ItemNo, decimal Flag, string Name, string? UnitCode, string? UnitName, decimal? CurrentQuantity, decimal? HighLevel, decimal? LowLevel, decimal? DemandLevel, decimal? CurrentValue, decimal? FirstQuantity, decimal? FirstValue, DateTime? ExpiresOn);
+public sealed record StockItemGroupVm(decimal CompanyNo, decimal BranchNo, string Code, string? ParentCode, string? Name);
+public sealed record StockUnitVm(string Code, string Name);
+public sealed record StockMovementTypeVm(decimal Code, string? Name, decimal? Type);
+public sealed record StockCenterVm(decimal CompanyNo, decimal BranchNo, decimal Number, string Name, decimal? Type, decimal? Mode, decimal? Analysis);
+public sealed record StockLocationVm(decimal CompanyNo, decimal BranchNo, decimal StoreNo, string MainAccount, string Code, string? Name, string? Building, string? Row, string? Shelf, string? Cell, decimal? Capacity);
+public sealed record StockBalanceVm(decimal CompanyNo, decimal BranchNo, decimal StoreNo, string? StoreName, string MainAccount, string MainGroup, decimal ItemNo, decimal Flag, string? ItemName, string? UnitCode, string? UnitName, decimal? Quantity, decimal? Value, decimal? AveragePrice, decimal? OpeningQuantity, decimal? OpeningValue);
+public sealed record StockLocationBalanceVm(decimal CompanyNo, decimal BranchNo, decimal StoreNo, string? StoreName, string MainAccount, string LocationCode, string? LocationName, string MainGroup, decimal ItemNo, decimal Flag, string? ItemName, string? UnitCode, string? UnitName, decimal? Quantity, decimal? Value);
+public sealed record StockMovementVm(decimal CompanyNo, decimal BranchNo, decimal StoreNo, string? StoreName, string MainAccount, decimal Number, DateTime Date, decimal MovementCode, string? MovementName, decimal? MovementType, decimal LineNumber, string MainGroup, decimal ItemNo, string? ItemName, decimal Flag, string? UnitCode, string? UnitName, decimal? Quantity, decimal? Value, decimal? Price, decimal? BalanceBefore, decimal? BalanceAfter, decimal? DestinationStoreNo, string? SourceDocumentNo, DateTime? SourceDocumentDate, decimal? SupplierNo, decimal? EmployeeTo, decimal? EmployeeFrom, DateTime? EnteredOn, string? EnteredBy);

@@ -3,7 +3,7 @@
 @{
     ViewData["Title"] = "الجلسات";
 }
-<div class="demo-banner"><span class="demo-dot"></span><strong>بيانات تجريبية</strong><span>المواعيد المعروضة للتجربة فقط وليست من جدول الجلسات.</span></div>
+<div class="demo-banner"><span class="demo-dot"></span><strong>بيانات Oracle مباشرة</strong><span>قراءة فقط من جدول SESSION_1.</span></div>
 <div class="page-heading"><div><p class="eyebrow">الشؤون القانونية / التقويم</p><h1>الجلسات</h1><p>راجع مواعيد الجلسات والمحاكم والمحامين المسؤولين.</p></div><span class="count-chip">@Model.Sessions.Count موعد</span></div>
 <section class="panel filter-panel"><form method="get" class="filter-form"><label class="search-field"><span class="search-icon" aria-hidden="true">⌕</span><span class="visually-hidden">بحث</span><input type="search" name="q" value="@Model.Query" placeholder="ابحث برقم القضية أو المحكمة أو المحامي" /></label><label class="select-field"><span>الفترة</span><select name="range"><option value="upcoming" selected="@(Model.DayFilter == "القادمة")">القادمة</option><option value="all" selected="@(Model.DayFilter == "الكل")">كل المواعيد</option></select></label><button class="primary-button compact-button" type="submit">تطبيق البحث</button></form></section>
 <section class="panel table-panel"><div class="panel-heading"><div><h2>جدول الجلسات</h2><p>المواعيد مرتبة حسب التاريخ.</p></div><span class="table-total">@Model.Sessions.Count موعد</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>الموعد</th><th>القضية</th><th>المحكمة والدائرة</th><th>الموضوع</th><th>المحامي</th><th>الحالة</th><th></th></tr></thead><tbody>

@@ -3,15 +3,15 @@
 @{
     ViewData["Title"] = "القضايا";
 }
-<div class="demo-banner"><span class="demo-dot"></span><strong>بيانات تجريبية</strong><span>للعرض فقط — غير متصلة بقاعدة Oracle.</span></div>
-<div class="page-heading"><div><p class="eyebrow">الشؤون القانونية / ملفات العمل</p><h1>القضايا</h1><p>ابحث في ملفات القضايا التجريبية وراجع تفاصيلها وجلساتها.</p></div><span class="count-chip">@Model.Cases.Count قضية معروضة</span></div>
+<div class="demo-banner"><span class="demo-dot"></span><strong>بيانات Oracle مباشرة</strong><span>قراءة فقط من TUYA_ERP_ADMIN.LAWSUIT_MSTER.</span></div>
+<div class="page-heading"><div><p class="eyebrow">الشؤون القانونية / ملفات العمل</p><h1>القضايا</h1><p>ابحث في ملفات القضايا الفعلية وراجع تفاصيلها.</p></div><span class="count-chip">@Model.Cases.Count قضية معروضة</span></div>
 <section class="panel filter-panel"><form method="get" class="filter-form">
     <label class="search-field"><span class="search-icon" aria-hidden="true">⌕</span><span class="visually-hidden">بحث</span><input type="search" name="q" value="@Model.Query" placeholder="مرجع القضية، الموضوع، الفرع أو الخصم" /></label>
     <label class="select-field"><span>الحالة</span><select name="status">@foreach (var status in Model.StatusOptions){<option value="@status" selected="@(Model.StatusFilter == status)">@status</option>}</select></label>
     <button class="primary-button compact-button" type="submit">تطبيق البحث</button>
     @if (!string.IsNullOrWhiteSpace(Model.Query) || Model.StatusFilter != "الكل") { <a class="reset-link" asp-page="/Legal/Cases/Index">مسح الفلاتر</a> }
 </form></section>
-<section class="panel table-panel"><div class="panel-heading"><div><h2>سجل القضايا</h2><p>الحقول مرتبة لتسهيل فرز ملفات العمل القانونية.</p></div><span class="table-total">@Model.Cases.Count من @LegalDemoData.Cases.Count</span></div>
+<section class="panel table-panel"><div class="panel-heading"><div><h2>سجل القضايا</h2><p>الحقول مرتبة لتسهيل فرز ملفات العمل القانونية.</p></div><span class="table-total">@Model.Cases.Count قضية</span></div>
 <div class="table-wrap"><table class="data-table cases-table"><thead><tr><th>مرجع العرض</th><th>الموضوع والخصم</th><th>الفرع</th><th>المحكمة</th><th>المحامي</th><th>الحالة</th><th></th></tr></thead><tbody>
 @if (Model.Cases.Count == 0)
 {

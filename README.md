@@ -8,7 +8,7 @@ This workspace contains the legacy Oracle Forms/Reports files under `court/` and
 - `ERP.Frontend/ERP.Frontend.sln`: Razor Pages web application.
 - `ERP.Tests/ERP.Tests.sln`: reserved for automated test projects after legacy contracts are validated.
 
-The first migration slice is Legal Affairs. The Razor prototype uses clearly labeled fictional data so the screens and navigation can be reviewed. API case access and all writes remain disabled until Oracle schema and business rules are confirmed. See [the discovery notes](docs/legal-legacy-discovery.md).
+The first migration slice is Legal Affairs. The Razor Pages interface and API read live Oracle data in read-only mode. Create, edit, and delete operations remain disabled while business rules are validated. See [the discovery notes](docs/legal-legacy-discovery.md).
 
 ## Current framework target
 
@@ -16,4 +16,4 @@ Projects target .NET 10 LTS. Install the .NET 10 SDK before building or running 
 
 ## Configuration
 
-No Oracle connection string or credentials are committed. Add `ConnectionStrings:LegacyOracle` to local user-secrets or an ignored local configuration file after the Oracle integration has been approved and implemented.
+Oracle credentials are not committed. The API reads `Oracle:Host`, `Oracle:Port`, `Oracle:ServiceName`, `Oracle:UserName`, and `Oracle:Password` from local user-secrets or environment variables. Configure them for `ERP.Backend/src/ERP.Api/ERP.Api.csproj`; keep credentials out of source files.

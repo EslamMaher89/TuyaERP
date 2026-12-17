@@ -1,19 +1,20 @@
+using ERP.Web.Services;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace ERP.Web.Pages.Legal;
 
-public sealed class SessionsModel : PageModel
+public sealed class SessionsModel(LegalApiClient legalApi) : PageModel
 {
     public string? Query { get; private set; }
     public string DayFilter { get; private set; } = "القادمة";
-    public IReadOnlyList<LegalSessionDemo> Sessions { get; private set; } = [];
+    public IReadOnlyList<LegalSessionView> Sessions { get; private set; } = [];
 
-    public void OnGet(string? q, string? range)
+    public async Task OnGetAsync(string? q, string? range, CancellationToken cancellationToken)
     {
         Query = q?.Trim();
         DayFilter = range == "all" ? "الكل" : "القادمة";
-        var sessions = LegalDemoData.Sessions.AsEnumerable();
-        if (DayFilter == "القادمة") sessions = sessions.Where(item => item.SessionOn >= LegalDemoData.TodayStart);
+        var sessions = (await legalApi.SessionsAsync(cancellationToken)).AsEnumerable();
+        if (DayFilter == "القادمة") sessions = sessions.Where(item => item.SessionOn >= DateTime.Today);
         if (!string.IsNullOrWhiteSpace(Query))
             sessions = sessions.Where(item => item.CaseNumber.Contains(Query, StringComparison.OrdinalIgnoreCase)
                 || item.CourtName.Contains(Query, StringComparison.OrdinalIgnoreCase)

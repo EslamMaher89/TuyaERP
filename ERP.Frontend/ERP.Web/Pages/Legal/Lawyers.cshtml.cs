@@ -1,16 +1,17 @@
+using ERP.Web.Services;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace ERP.Web.Pages.Legal;
 
-public sealed class LawyersModel : PageModel
+public sealed class LawyersModel(LegalApiClient legalApi) : PageModel
 {
     public string? Query { get; private set; }
-    public IReadOnlyList<LegalLawyerDemo> Lawyers { get; private set; } = [];
+    public IReadOnlyList<LegalLawyerView> Lawyers { get; private set; } = [];
 
-    public void OnGet(string? q)
+    public async Task OnGetAsync(string? q, CancellationToken cancellationToken)
     {
         Query = q?.Trim();
-        Lawyers = LegalDemoData.Lawyers
+        Lawyers = (await legalApi.LawyersAsync(cancellationToken))
             .Where(item => string.IsNullOrWhiteSpace(Query)
                 || item.Name.Contains(Query, StringComparison.OrdinalIgnoreCase)
                 || item.Specialty.Contains(Query, StringComparison.OrdinalIgnoreCase)

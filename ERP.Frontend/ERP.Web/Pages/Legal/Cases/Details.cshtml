@@ -3,7 +3,7 @@
 @{
     ViewData["Title"] = "ملف القضية";
 }
-<div class="demo-banner"><span class="demo-dot"></span><strong>بيانات تجريبية</strong><span>تفاصيل توضيحية — لا تمثل ملفًا حقيقيًا.</span></div>
+<div class="demo-banner"><span class="demo-dot"></span><strong>بيانات Oracle مباشرة</strong><span>تفاصيل القضية في وضع القراءة فقط.</span></div>
 <a class="back-link" asp-page="/Legal/Cases/Index"><span aria-hidden="true">→</span> العودة إلى القضايا</a>
 <section class="case-hero panel">
     <div class="case-hero-main">
@@ -22,7 +22,7 @@
     <div class="case-next-action">
         <span>إجراء متابعة توضيحي</span>
         <strong>@Model.Case.NextAction</strong>
-        <small>موعد الجلسة القادمة @(Model.Sessions.FirstOrDefault(item => item.SessionOn >= LegalDemoData.TodayStart)?.SessionOn.ToString("dd MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US")) ?? "غير محدد")</small>
+        <small>موعد الجلسة القادمة @(Model.Sessions.FirstOrDefault(item => item.SessionOn >= DateTime.Today)?.SessionOn.ToString("dd MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US")) ?? "غير محدد")</small>
     </div>
 </section>
 <div class="case-detail-grid">
@@ -68,7 +68,7 @@
                 <div class="document-row">
                     <span class="file-icon">@document.FileType</span>
                     <span class="document-info"><strong>@document.Name</strong><small>@document.Category · أضيف في @document.AddedOn.ToString("dd MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</small></span>
-                    <span class="document-size">عرض تجريبي</span>
+                    <span class="document-size">Oracle</span>
                 </div>
     }
             </div>
@@ -87,14 +87,14 @@
             <span class="side-label">المحامي الظاهر في بيانات العرض</span>
             <div class="lawyer-avatar">@Model.Case.LawyerName[..1]</div>
             <strong class="lawyer-name">@Model.Case.LawyerName</strong>
-            <span class="lawyer-role">اسم تجريبي</span>
+            <span class="lawyer-role">المحامي المسجل بالقضية</span>
             <a class="panel-bottom-link" asp-page="/Legal/Lawyers">دليل المحامين <span aria-hidden="true">←</span></a>
         </section>
         <section class="panel side-card">
-            <span class="side-label">مفتاح القضية (تجريبي)</span>
+            <span class="side-label">مفتاح القضية في Oracle</span>
             <strong class="legacy-number">@Model.Case.SampleOracleKey</strong>
-            <p class="muted-copy">الأعمدة الفعلية الظاهرة في الفورم: QUIDA_NO وMSLSL وKIND_QUID. القيم هنا غير حقيقية.</p>
+            <p class="muted-copy">الأعمدة الفعلية: QUIDA_NO وMSLSL وKIND_QUID.</p>
         </section>
-        <section class="side-note"><strong>حدود النسخة الحالية</strong><p>لا يوجد حفظ أو تعديل أو رفع ملفات، ولا اتصال بقاعدة Oracle.</p></section>
+        <section class="side-note"><strong>وضع القراءة فقط</strong><p>الاتصال بقاعدة Oracle فعّال، ولا يوجد حفظ أو تعديل أو رفع ملفات.</p></section>
     </aside>
 </div>
